@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Eventra</string>
-    <string name="welcome_subtitle">Welcome to Eventra</string>
+    <string name="greeting">Hello, Explorer</string>
+    <string name="discover_title">Discover Events</string>
+    <string name="search_hint">Search concerts, workshops, meetups...</string>
+    <string name="featured_label">FEATURED EVENT</string>
+    <string name="featured_title">Tech &amp; Design Summit 2026</string>
+    <string name="featured_meta">Jan 18 • Grand Convention Hall</string>
+    <string name="explore_btn">Explore Now</string>
+    <string name="categories_title">Categories</string>
+    <string name="cat_music">Music</string>
+    <string name="cat_workshops">Workshops</string>
+    <string name="cat_sports">Sports</string>
+    <string name="upcoming_title">Upcoming Events</string>
+    <string name="event_1_title">Campus Cultural Fest</string>
+    <string name="event_1_date">Jan 22, 2026 • 5:00 PM</string>
+    <string name="event_1_location">Main Auditorium</string>
+    <string name="event_2_title">Android UI Bootcamp</string>
+    <string name="event_2_date">Jan 28, 2026 • 10:00 AM</string>
+    <string name="event_2_location">Innovation Lab B</string>
+    <string name="view_details">Details</string>
 </resources>

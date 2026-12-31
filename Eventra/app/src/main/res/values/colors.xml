@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#4F46E5</color>
-    <color name="primary_dark">#3730A3</color>
-    <color name="accent">#06B6D4</color>
-    <color name="background">#F8FAFC</color>
+    <!-- Primary Purple Palette -->
+    <color name="primary">#6D28D9</color>
+    <color name="primary_light">#8B5CF6</color>
+    <color name="primary_dark">#4C1D95</color>
+    <color name="primary_soft">#EDE9FE</color>
+
+    <!-- Light Blue Accent Palette -->
+    <color name="accent">#38BDF8</color>
+    <color name="accent_dark">#0284C7</color>
+    <color name="accent_soft">#E0F2FE</color>
+
+    <!-- Neutrals & Surfaces -->
+    <color name="background">#F5F8FF</color>
     <color name="surface">#FFFFFF</color>
-    <color name="text_primary">#0F172A</color>
+    <color name="card_stroke">#E2E8F0</color>
+    <color name="text_primary">#1E1B4B</color>
     <color name="text_secondary">#64748B</color>
+    <color name="white">#FFFFFF</color>
 </resources>
