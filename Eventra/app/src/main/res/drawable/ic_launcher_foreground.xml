@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Top Calendar Pins -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M41,30h4.5v8h-4.5zM62.5,30h4.5v8h-4.5z" />
+    <!-- Calendar Frame Centered in Safe Zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,36h40c3.31,0 6,2.69 6,6v30c0,3.31 -2.69,6 -6,6H34c-3.31,0 -6,-2.69 -6,-6V42c0,-3.31 2.69,-6 6,-6zM34,47v25h40V47H34z" />
+    <!-- Event Spark Mark -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M54,50l2.8,6.7L63.5,59.5l-6.7,2.8L54,69l-2.8,-6.7L44.5,59.5l6.7,-2.8L54,50z" />
+</vector>
