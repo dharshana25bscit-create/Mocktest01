@@ -48,6 +48,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.MyPlansActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="false" />
 
