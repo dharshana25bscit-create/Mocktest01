@@ -1,6 +1,7 @@
 package com.eventra.app.ui;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -78,6 +79,38 @@ public class EventDetailsActivity extends AppCompatActivity {
                     startActivity(new Intent(EventDetailsActivity.this, CreateEventActivity.class))
             );
         }
+
+        // Community Participation: Join Event & Participant Count
+        final String currentEventId = event.getEventId();
+        final int capacity = event.getCapacity();
+        SharedPreferences prefs = getSharedPreferences("eventra_participation", MODE_PRIVATE);
+        String joinedKey = "joined_" + currentEventId;
+        String countKey = "count_" + currentEventId;
+
+        boolean[] isJoined = {prefs.getBoolean(joinedKey, false)};
+        int[] participantCount = {prefs.getInt(countKey, 12)};
+
+        TextView tvParticipantCount = findViewById(R.id.tvParticipantCount);
+        MaterialButton btnJoin = findViewById(R.id.btnJoinEvent);
+
+        updateParticipationUi(tvParticipantCount, btnJoin, participantCount[0], capacity, isJoined[0]);
+
+        btnJoin.setOnClickListener(v -> {
+            isJoined[0] = !isJoined[0];
+            participantCount[0] += isJoined[0] ? 1 : -1;
+            prefs.edit()
+                    .putBoolean(joinedKey, isJoined[0])
+                    .putInt(countKey, participantCount[0])
+                    .apply();
+            updateParticipationUi(tvParticipantCount, btnJoin, participantCount[0], capacity, isJoined[0]);
+            Toast.makeText(this, isJoined[0] ? "You joined this event!" : "You left this event.", Toast.LENGTH_SHORT).show();
+        });
+    }
+
+    private void updateParticipationUi(TextView tvCount, MaterialButton btnJoin, int count, int capacity, boolean joined) {
+        String capText = capacity > 0 ? " / " + capacity : "";
+        tvCount.setText("Participants: " + count + capText + " joined");
+        btnJoin.setText(joined ? "Joined ✓ (Tap to Leave)" : "Join Event");
     }
 
     private void addActivityRow(LinearLayout container, String text) {
