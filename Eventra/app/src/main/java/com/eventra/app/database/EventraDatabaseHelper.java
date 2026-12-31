@@ -2,8 +2,12 @@ package com.eventra.app.database;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import com.eventra.app.database.DatabaseContract.EventTasksTable;
 import com.eventra.app.database.DatabaseContract.EventsTable;
@@ -180,5 +184,166 @@ public class EventraDatabaseHelper extends SQLiteOpenHelper {
         values.put(NotificationsTable.COL_READ, notification.isRead() ? 1 : 0);
         values.put(NotificationsTable.COL_TIMESTAMP, notification.getTimestamp());
         return getWritableDatabase().insertWithOnConflict(NotificationsTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    // ==================== EVENT CRUD ====================
+
+    public Event getEventById(String eventId) {
+        Cursor cursor = getReadableDatabase().query(
+                EventsTable.TABLE_NAME,
+                null,
+                EventsTable.COL_EVENT_ID + " = ?",
+                new String[]{eventId},
+                null,
+                null,
+                null
+        );
+        Event event = null;
+        if (cursor.moveToFirst()) {
+            event = readEventFromCursor(cursor);
+        }
+        cursor.close();
+        return event;
+    }
+
+    public List<Event> getAllEvents() {
+        List<Event> events = new ArrayList<>();
+        Cursor cursor = getReadableDatabase().query(
+                EventsTable.TABLE_NAME,
+                null,
+                null,
+                null,
+                null,
+                null,
+                EventsTable.COL_DATE + " ASC"
+        );
+        while (cursor.moveToNext()) {
+            events.add(readEventFromCursor(cursor));
+        }
+        cursor.close();
+        return events;
+    }
+
+    public int updateEvent(Event event) {
+        ContentValues values = new ContentValues();
+        values.put(EventsTable.COL_TITLE, event.getTitle());
+        values.put(EventsTable.COL_DESCRIPTION, event.getDescription());
+        values.put(EventsTable.COL_CATEGORY, event.getCategory());
+        values.put(EventsTable.COL_DATE, event.getDate());
+        values.put(EventsTable.COL_TIME, event.getTime());
+        values.put(EventsTable.COL_LOCATION, event.getLocation());
+        values.put(EventsTable.COL_ORGANIZER_ID, event.getOrganizerId());
+        values.put(EventsTable.COL_BANNER_URL, event.getBannerUrl());
+        values.put(EventsTable.COL_CAPACITY, event.getCapacity());
+        values.put(EventsTable.COL_STATUS, event.getStatus());
+        return getWritableDatabase().update(
+                EventsTable.TABLE_NAME,
+                values,
+                EventsTable.COL_EVENT_ID + " = ?",
+                new String[]{event.getEventId()}
+        );
+    }
+
+    public int deleteEvent(String eventId) {
+        return getWritableDatabase().delete(
+                EventsTable.TABLE_NAME,
+                EventsTable.COL_EVENT_ID + " = ?",
+                new String[]{eventId}
+        );
+    }
+
+    // ==================== EVENT TASK CRUD ====================
+
+    public EventTask getTaskById(String taskId) {
+        Cursor cursor = getReadableDatabase().query(
+                EventTasksTable.TABLE_NAME,
+                null,
+                EventTasksTable.COL_TASK_ID + " = ?",
+                new String[]{taskId},
+                null,
+                null,
+                null
+        );
+        EventTask task = null;
+        if (cursor.moveToFirst()) {
+            task = readTaskFromCursor(cursor);
+        }
+        cursor.close();
+        return task;
+    }
+
+    public List<EventTask> getTasksForEvent(String eventId) {
+        List<EventTask> tasks = new ArrayList<>();
+        Cursor cursor = getReadableDatabase().query(
+                EventTasksTable.TABLE_NAME,
+                null,
+                EventTasksTable.COL_EVENT_ID + " = ?",
+                new String[]{eventId},
+                null,
+                null,
+                EventTasksTable.COL_DUE_DATE + " ASC"
+        );
+        while (cursor.moveToNext()) {
+            tasks.add(readTaskFromCursor(cursor));
+        }
+        cursor.close();
+        return tasks;
+    }
+
+    public int updateTask(EventTask task) {
+        ContentValues values = new ContentValues();
+        values.put(EventTasksTable.COL_EVENT_ID, task.getEventId());
+        values.put(EventTasksTable.COL_TITLE, task.getTitle());
+        values.put(EventTasksTable.COL_DESCRIPTION, task.getDescription());
+        values.put(EventTasksTable.COL_ASSIGNED_TO, task.getAssignedTo());
+        values.put(EventTasksTable.COL_PRIORITY, task.getPriority());
+        values.put(EventTasksTable.COL_STATUS, task.getStatus());
+        values.put(EventTasksTable.COL_DUE_DATE, task.getDueDate());
+        values.put(EventTasksTable.COL_COMPLETED, task.isCompleted() ? 1 : 0);
+        return getWritableDatabase().update(
+                EventTasksTable.TABLE_NAME,
+                values,
+                EventTasksTable.COL_TASK_ID + " = ?",
+                new String[]{task.getTaskId()}
+        );
+    }
+
+    public int deleteTask(String taskId) {
+        return getWritableDatabase().delete(
+                EventTasksTable.TABLE_NAME,
+                EventTasksTable.COL_TASK_ID + " = ?",
+                new String[]{taskId}
+        );
+    }
+
+    private Event readEventFromCursor(Cursor cursor) {
+        return new Event(
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_EVENT_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_TITLE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_DESCRIPTION)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_CATEGORY)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_DATE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_TIME)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_LOCATION)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_ORGANIZER_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_BANNER_URL)),
+                cursor.getInt(cursor.getColumnIndexOrThrow(EventsTable.COL_CAPACITY)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventsTable.COL_STATUS)),
+                cursor.getLong(cursor.getColumnIndexOrThrow(EventsTable.COL_CREATED_AT))
+        );
+    }
+
+    private EventTask readTaskFromCursor(Cursor cursor) {
+        return new EventTask(
+                cursor.getString(cursor.getColumnIndexOrThrow(EventTasksTable.COL_TASK_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventTasksTable.COL_EVENT_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventTasksTable.COL_TITLE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventTasksTable.COL_DESCRIPTION)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventTasksTable.COL_ASSIGNED_TO)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventTasksTable.COL_PRIORITY)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventTasksTable.COL_STATUS)),
+                cursor.getString(cursor.getColumnIndexOrThrow(EventTasksTable.COL_DUE_DATE)),
+                cursor.getInt(cursor.getColumnIndexOrThrow(EventTasksTable.COL_COMPLETED)) == 1
+        );
     }
 }
